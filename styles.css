@@ -767,6 +767,175 @@ textarea {
   background: #fff;
 }
 
+.laws-section {
+  background: linear-gradient(180deg, transparent, rgba(247, 248, 250, 0.88), transparent);
+}
+
+.laws-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.law-group {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.law-group h3 {
+  margin: 0 0 1rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.law-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.law-list strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.law-list p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.law-formula {
+  display: inline-block;
+  margin-left: 0.2rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  background: var(--bg-soft);
+  font-family: var(--display);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.law-apply {
+  margin-top: 0.35rem !important;
+  font-size: 0.82rem !important;
+  color: var(--ink) !important;
+  opacity: 0.75;
+}
+
+.law-links {
+  margin-top: 1.2rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.law-links p {
+  margin: 0 0 0.6rem;
+  font-weight: 600;
+}
+
+.law-links ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.law-links a {
+  font-weight: 600;
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.info-card {
+  padding: 1.2rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.info-card span {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  font-family: var(--display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.info-card h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.info-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.reading-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.reading-block {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.95rem;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.reading-block h3 {
+  margin: 0 0 1rem;
+  font-family: var(--display);
+  font-size: 1.15rem;
+}
+
+.book-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.book-list li strong {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--display);
+  font-size: 1.02rem;
+}
+
+.book-list li p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
 .faq-grid {
   display: grid;
   gap: 0.5rem;
@@ -1052,7 +1221,10 @@ textarea {
   .about-grid,
   .skills-grid,
   .cards,
-  .lab-panel {
+  .lab-panel,
+  .info-grid,
+  .reading-columns,
+  .laws-grid {
     grid-template-columns: 1fr 1fr;
   }
 
@@ -1117,7 +1289,10 @@ textarea {
   }
 
   .skills-grid,
-  .cards {
+  .cards,
+  .info-grid,
+  .reading-columns,
+  .laws-grid {
     grid-template-columns: 1fr;
   }
 

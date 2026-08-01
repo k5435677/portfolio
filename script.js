@@ -18,7 +18,18 @@ const modalDetail = document.querySelector("#modal-detail");
 const modalImage = document.querySelector("#modal-image");
 const copyEmailBtn = document.querySelector("#copy-email");
 const navLinks = nav ? [...nav.querySelectorAll("a")] : [];
-const sections = ["about", "skills", "lab", "timeline", "projects", "faq", "contact"]
+const sections = [
+  "about",
+  "skills",
+  "lab",
+  "laws",
+  "timeline",
+  "projects",
+  "research",
+  "reading",
+  "faq",
+  "contact",
+]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
@@ -160,7 +171,7 @@ document.addEventListener("keydown", (event) => {
 
 if (copyEmailBtn) {
   copyEmailBtn.addEventListener("click", async () => {
-    const email = "jueun.an@example.com";
+    const email = "juejue0619@gmail.com";
     try {
       await navigator.clipboard.writeText(email);
       copyEmailBtn.textContent = "복사됨";
@@ -238,304 +249,669 @@ if (form && formStatus) {
   });
 }
 
-const canvas = document.querySelector("#gear-canvas");
-const teethDriveInput = document.querySelector("#teeth-drive");
-const teethDrivenInput = document.querySelector("#teeth-driven");
-const inputRpmInput = document.querySelector("#input-rpm");
-const teethDriveVal = document.querySelector("#teeth-drive-val");
-const teethDrivenVal = document.querySelector("#teeth-driven-val");
-const inputRpmVal = document.querySelector("#input-rpm-val");
-const gearRatioEl = document.querySelector("#gear-ratio");
-const outputRpmEl = document.querySelector("#output-rpm");
-const torqueGainEl = document.querySelector("#torque-gain");
-const gearToggle = document.querySelector("#gear-toggle");
+const brakeCanvas = document.querySelector("#brake-canvas");
+const brakeSpeedInput = document.querySelector("#brake-speed");
+const brakeDecelInput = document.querySelector("#brake-decel");
+const brakeReactionInput = document.querySelector("#brake-reaction");
+const brakeSpeedVal = document.querySelector("#brake-speed-val");
+const brakeDecelVal = document.querySelector("#brake-decel-val");
+const brakeReactionVal = document.querySelector("#brake-reaction-val");
+const brakeDistanceEl = document.querySelector("#brake-distance");
+const brakeTimeEl = document.querySelector("#brake-time");
 
 if (
-  canvas &&
-  teethDriveInput &&
-  teethDrivenInput &&
-  inputRpmInput &&
-  teethDriveVal &&
-  teethDrivenVal &&
-  inputRpmVal &&
-  gearRatioEl &&
-  outputRpmEl &&
-  torqueGainEl &&
-  gearToggle
+  brakeCanvas &&
+  brakeSpeedInput &&
+  brakeDecelInput &&
+  brakeReactionInput &&
+  brakeSpeedVal &&
+  brakeDecelVal &&
+  brakeReactionVal &&
+  brakeDistanceEl &&
+  brakeTimeEl
 ) {
-  const ctx = canvas.getContext("2d");
-  let angle = 0;
-  let playing = true;
-  let lastTime = 0;
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bctx = brakeCanvas.getContext("2d");
+  let carX = 40;
+  let animProgress = 0;
 
-  if (reduceMotion) {
-    playing = false;
-    gearToggle.textContent = "재생";
-  }
+  const calcBrake = () => {
+    const kmh = Number(brakeSpeedInput.value);
+    const decel = Number(brakeDecelInput.value);
+    const reaction = Number(brakeReactionInput.value);
+    const v = kmh / 3.6;
+    const reactionDist = v * reaction;
+    const brakingDist = (v * v) / (2 * decel);
+    const total = reactionDist + brakingDist;
+    const stopTime = reaction + v / decel;
 
-  const readValues = () => {
-    const drive = Number(teethDriveInput.value);
-    const driven = Number(teethDrivenInput.value);
-    const inputRpm = Number(inputRpmInput.value);
-    const ratio = driven / drive;
-    const outputRpm = inputRpm / ratio;
+    brakeSpeedVal.textContent = String(kmh);
+    brakeDecelVal.textContent = decel.toFixed(1);
+    brakeReactionVal.textContent = reaction.toFixed(1);
+    brakeDistanceEl.textContent = `${total.toFixed(1)} m`;
+    brakeTimeEl.textContent = `${stopTime.toFixed(1)} s`;
 
-    teethDriveVal.textContent = String(drive);
-    teethDrivenVal.textContent = String(driven);
-    inputRpmVal.textContent = String(inputRpm);
-    gearRatioEl.textContent = ratio.toFixed(2);
-    outputRpmEl.textContent = `${outputRpm.toFixed(1)} rpm`;
-    torqueGainEl.textContent = `×${ratio.toFixed(2)}`;
-
-    return { drive, driven, inputRpm, ratio };
+    return { kmh, v, reactionDist, brakingDist, total, stopTime, decel, reaction };
   };
 
-  const drawGear = (x, y, radius, teeth, rotation, fill) => {
-    const tip = radius;
-    const root = radius * 0.78;
-    const step = (Math.PI * 2) / teeth;
+  const drawBrake = () => {
+    const data = calcBrake();
+    const width = brakeCanvas.width;
+    const height = brakeCanvas.height;
+    const roadY = height * 0.72;
+    const maxDist = 120;
+    const scale = (width - 100) / maxDist;
+    const stopX = 50 + Math.min(data.total, maxDist) * scale;
+    const reactX = 50 + Math.min(data.reactionDist, maxDist) * scale;
 
-    ctx.save();
-    ctx.translate(x, y);
-    ctx.rotate(rotation);
-    ctx.beginPath();
+    animProgress = (animProgress + 0.008) % 1;
+    carX = 50 + (stopX - 50) * Math.min(animProgress * 1.15, 1);
 
-    for (let i = 0; i < teeth; i += 1) {
-      const a0 = i * step;
-      const a1 = a0 + step * 0.28;
-      const a2 = a0 + step * 0.5;
-      const a3 = a0 + step * 0.72;
-      const a4 = a0 + step;
+    bctx.clearRect(0, 0, width, height);
+    bctx.fillStyle = "#f6f7f9";
+    bctx.fillRect(0, 0, width, height);
 
-      if (i === 0) ctx.moveTo(Math.cos(a0) * root, Math.sin(a0) * root);
-      ctx.lineTo(Math.cos(a1) * tip, Math.sin(a1) * tip);
-      ctx.lineTo(Math.cos(a2) * tip, Math.sin(a2) * tip);
-      ctx.lineTo(Math.cos(a3) * root, Math.sin(a3) * root);
-      ctx.lineTo(Math.cos(a4) * root, Math.sin(a4) * root);
-    }
+    bctx.fillStyle = "#e8eaed";
+    bctx.fillRect(0, roadY, width, height - roadY);
+    bctx.strokeStyle = "#16181d";
+    bctx.lineWidth = 2;
+    bctx.beginPath();
+    bctx.moveTo(0, roadY);
+    bctx.lineTo(width, roadY);
+    bctx.stroke();
 
-    ctx.closePath();
-    ctx.fillStyle = fill;
-    ctx.fill();
-    ctx.strokeStyle = "#16181d";
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    bctx.fillStyle = "rgba(34, 38, 46, 0.12)";
+    bctx.fillRect(50, roadY - 18, reactX - 50, 10);
+    bctx.fillStyle = "rgba(34, 38, 46, 0.28)";
+    bctx.fillRect(reactX, roadY - 18, Math.max(stopX - reactX, 0), 10);
 
-    ctx.beginPath();
-    ctx.arc(0, 0, radius * 0.28, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffffff";
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
+    bctx.fillStyle = "#16181d";
+    bctx.fillRect(carX - 22, roadY - 34, 44, 20);
+    bctx.beginPath();
+    bctx.arc(carX - 12, roadY - 12, 6, 0, Math.PI * 2);
+    bctx.arc(carX + 12, roadY - 12, 6, 0, Math.PI * 2);
+    bctx.fill();
+
+    bctx.fillStyle = "#6a707a";
+    bctx.font = "500 12px Noto Sans KR, sans-serif";
+    bctx.fillText("반응거리", 50, roadY - 28);
+    bctx.fillText("제동거리", reactX + 4, roadY - 28);
+    bctx.fillText(`v = ${data.kmh} km/h`, 20, 28);
+    bctx.fillText("d ≈ v² / (2a)", width - 120, 28);
+
+    requestAnimationFrame(drawBrake);
   };
 
-  const render = (time = 0) => {
-    const { drive, driven, inputRpm, ratio } = readValues();
-    const width = canvas.width;
-    const height = canvas.height;
+  [brakeSpeedInput, brakeDecelInput, brakeReactionInput].forEach((input) => {
+    input.addEventListener("input", calcBrake);
+  });
 
-    if (playing) {
-      const delta = lastTime ? Math.min((time - lastTime) / 1000, 0.05) : 0;
-      const driveOmega = ((inputRpm / 60) * Math.PI * 2) * 0.35;
-      angle += driveOmega * delta;
+  calcBrake();
+  requestAnimationFrame(drawBrake);
+}
+
+const solarCanvas = document.querySelector("#solar-canvas");
+const solarAngleInput = document.querySelector("#solar-angle");
+const sunAltitudeInput = document.querySelector("#sun-altitude");
+const solarBaseInput = document.querySelector("#solar-base");
+const solarAngleVal = document.querySelector("#solar-angle-val");
+const sunAltitudeVal = document.querySelector("#sun-altitude-val");
+const solarBaseVal = document.querySelector("#solar-base-val");
+const solarEfficiencyEl = document.querySelector("#solar-efficiency");
+const solarPowerEl = document.querySelector("#solar-power");
+const solarBestEl = document.querySelector("#solar-best");
+
+if (
+  solarCanvas &&
+  solarAngleInput &&
+  sunAltitudeInput &&
+  solarBaseInput &&
+  solarAngleVal &&
+  sunAltitudeVal &&
+  solarBaseVal &&
+  solarEfficiencyEl &&
+  solarPowerEl &&
+  solarBestEl
+) {
+  const sctx = solarCanvas.getContext("2d");
+
+  const calcSolar = () => {
+    const panel = Number(solarAngleInput.value);
+    const sun = Number(sunAltitudeInput.value);
+    const base = Number(solarBaseInput.value);
+    const incidence = Math.abs(90 - sun - panel);
+    const efficiency = Math.max(0, Math.cos((incidence * Math.PI) / 180));
+    const power = base * efficiency;
+    const best = Math.max(0, Math.min(90, 90 - sun));
+
+    solarAngleVal.textContent = String(panel);
+    sunAltitudeVal.textContent = String(sun);
+    solarBaseVal.textContent = String(base);
+    solarEfficiencyEl.textContent = `${(efficiency * 100).toFixed(0)}%`;
+    solarPowerEl.textContent = `${power.toFixed(0)} W`;
+    solarBestEl.textContent = `${best.toFixed(0)}°`;
+
+    return { panel, sun, efficiency, power, best };
+  };
+
+  const drawSolar = () => {
+    const data = calcSolar();
+    const width = solarCanvas.width;
+    const height = solarCanvas.height;
+    const ground = height * 0.78;
+    const baseX = width * 0.42;
+    const panelLen = 120;
+    const panelRad = (data.panel * Math.PI) / 180;
+    const sunRad = (data.sun * Math.PI) / 180;
+    const sunX = width * 0.78 - Math.cos(sunRad) * 90;
+    const sunY = ground - Math.sin(sunRad) * 160;
+
+    sctx.clearRect(0, 0, width, height);
+    sctx.fillStyle = "#f6f7f9";
+    sctx.fillRect(0, 0, width, height);
+
+    sctx.fillStyle = "#e8eaed";
+    sctx.fillRect(0, ground, width, height - ground);
+
+    sctx.fillStyle = "#f0c24b";
+    sctx.beginPath();
+    sctx.arc(sunX, sunY, 18, 0, Math.PI * 2);
+    sctx.fill();
+
+    sctx.strokeStyle = "rgba(240, 194, 75, 0.55)";
+    sctx.lineWidth = 2;
+    for (let i = 0; i < 5; i += 1) {
+      const t = i / 4;
+      const x = sunX + (baseX + Math.cos(panelRad) * 40 - sunX) * t;
+      const y = sunY + (ground - Math.sin(panelRad) * 40 - sunY) * t;
+      sctx.beginPath();
+      sctx.moveTo(sunX, sunY);
+      sctx.lineTo(x, y);
+      sctx.stroke();
     }
-    lastTime = time;
 
-    const pitch = 6.2;
-    const r1 = (drive * pitch) / 2;
-    const r2 = (driven * pitch) / 2;
-    const gap = 8;
-    const total = r1 + r2 + gap;
-    const x1 = width / 2 - total / 2 + r1;
-    const x2 = width / 2 + total / 2 - r2;
-    const y = height / 2;
+    sctx.save();
+    sctx.translate(baseX, ground);
+    sctx.rotate(-panelRad);
+    sctx.fillStyle = "#22262e";
+    sctx.fillRect(0, -8, panelLen, 16);
+    sctx.fillStyle = "#4a90c2";
+    sctx.fillRect(4, -5, panelLen - 8, 10);
+    sctx.restore();
+
+    sctx.strokeStyle = "#16181d";
+    sctx.beginPath();
+    sctx.moveTo(baseX, ground);
+    sctx.lineTo(baseX, ground - 8);
+    sctx.stroke();
+
+    sctx.fillStyle = "#6a707a";
+    sctx.font = "500 12px Noto Sans KR, sans-serif";
+    sctx.fillText(`패널 ${data.panel}°`, 20, 28);
+    sctx.fillText(`효율 ${(data.efficiency * 100).toFixed(0)}%`, 20, 48);
+
+    requestAnimationFrame(drawSolar);
+  };
+
+  [solarAngleInput, sunAltitudeInput, solarBaseInput].forEach((input) => {
+    input.addEventListener("input", calcSolar);
+  });
+
+  calcSolar();
+  requestAnimationFrame(drawSolar);
+}
+
+const bungeeCanvas = document.querySelector("#bungee-canvas");
+const bungeeMassInput = document.querySelector("#bungee-mass");
+const bungeeKInput = document.querySelector("#bungee-k");
+const bungeeLengthInput = document.querySelector("#bungee-length");
+const bungeeHeightInput = document.querySelector("#bungee-height");
+const bungeeMassVal = document.querySelector("#bungee-mass-val");
+const bungeeKVal = document.querySelector("#bungee-k-val");
+const bungeeLengthVal = document.querySelector("#bungee-length-val");
+const bungeeHeightVal = document.querySelector("#bungee-height-val");
+const bungeeStretchEl = document.querySelector("#bungee-stretch");
+const bungeeDepthEl = document.querySelector("#bungee-depth");
+const bungeeSafetyEl = document.querySelector("#bungee-safety");
+
+if (
+  bungeeCanvas &&
+  bungeeMassInput &&
+  bungeeKInput &&
+  bungeeLengthInput &&
+  bungeeHeightInput &&
+  bungeeMassVal &&
+  bungeeKVal &&
+  bungeeLengthVal &&
+  bungeeHeightVal &&
+  bungeeStretchEl &&
+  bungeeDepthEl &&
+  bungeeSafetyEl
+) {
+  const ctx = bungeeCanvas.getContext("2d");
+  const g = 9.8;
+  let bobY = 0;
+  let phase = 0;
+
+  const calcBungee = () => {
+    const m = Number(bungeeMassInput.value);
+    const k = Number(bungeeKInput.value);
+    const L = Number(bungeeLengthInput.value);
+    const H = Number(bungeeHeightInput.value);
+    const disc = (m * g) ** 2 + 2 * k * m * g * L;
+    const x = (m * g + Math.sqrt(disc)) / k;
+    const depth = L + x;
+    const margin = H - depth;
+
+    bungeeMassVal.textContent = String(m);
+    bungeeKVal.textContent = String(k);
+    bungeeLengthVal.textContent = String(L);
+    bungeeHeightVal.textContent = String(H);
+    bungeeStretchEl.textContent = `${x.toFixed(1)} m`;
+    bungeeDepthEl.textContent = `${depth.toFixed(1)} m`;
+    bungeeSafetyEl.textContent =
+      margin >= 0 ? `+${margin.toFixed(1)} m` : `${margin.toFixed(1)} m`;
+    bungeeSafetyEl.classList.toggle("is-balance", margin >= 2);
+    bungeeSafetyEl.classList.toggle("is-unbalance", margin < 2);
+
+    return { m, k, L, H, x, depth, margin };
+  };
+
+  const drawBungee = () => {
+    const data = calcBungee();
+    const width = bungeeCanvas.width;
+    const height = bungeeCanvas.height;
+    const top = 40;
+    const ground = height - 30;
+    const scale = (ground - top) / Math.max(data.H, 1);
+    const unstretched = top + data.L * scale;
+    const lowest = top + data.depth * scale;
+    phase += 0.03;
+    const t = (Math.sin(phase) + 1) / 2;
+    bobY = top + (lowest - top) * t;
 
     ctx.clearRect(0, 0, width, height);
     ctx.fillStyle = "#f6f7f9";
     ctx.fillRect(0, 0, width, height);
 
-    ctx.strokeStyle = "rgba(22, 24, 29, 0.08)";
-    ctx.lineWidth = 1;
-    for (let x = 0; x < width; x += 24) {
+    ctx.fillStyle = "#e8eaed";
+    ctx.fillRect(0, ground, width, height - ground);
+
+    ctx.strokeStyle = "rgba(22,24,29,0.2)";
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(40, unstretched);
+    ctx.lineTo(width - 40, unstretched);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(40, lowest);
+    ctx.lineTo(width - 40, lowest);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    const cx = width / 2;
+    ctx.strokeStyle = "#16181d";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, top);
+    ctx.lineTo(cx, Math.max(bobY, top + 8));
+    ctx.stroke();
+
+    ctx.fillStyle = "#16181d";
+    ctx.fillRect(cx - 18, top - 8, 36, 10);
+    ctx.beginPath();
+    ctx.arc(cx, bobY, 14, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = "#6a707a";
+    ctx.font = "500 12px Noto Sans KR, sans-serif";
+    ctx.fillText("플랫폼", 20, top + 4);
+    ctx.fillText("줄 길이 L", 20, unstretched - 6);
+    ctx.fillText("최저점", 20, lowest - 6);
+    ctx.fillText(data.margin >= 0 ? "안전" : "위험", width - 60, 28);
+
+    requestAnimationFrame(drawBungee);
+  };
+
+  [bungeeMassInput, bungeeKInput, bungeeLengthInput, bungeeHeightInput].forEach(
+    (input) => input.addEventListener("input", calcBungee)
+  );
+  calcBungee();
+  requestAnimationFrame(drawBungee);
+}
+
+const bernoulliCanvas = document.querySelector("#bernoulli-canvas");
+const bernV1Input = document.querySelector("#bern-v1");
+const bernAreaInput = document.querySelector("#bern-area");
+const bernRhoInput = document.querySelector("#bern-rho");
+const bernV1Val = document.querySelector("#bern-v1-val");
+const bernAreaVal = document.querySelector("#bern-area-val");
+const bernRhoVal = document.querySelector("#bern-rho-val");
+const bernV2El = document.querySelector("#bern-v2");
+const bernDpEl = document.querySelector("#bern-dp");
+
+if (
+  bernoulliCanvas &&
+  bernV1Input &&
+  bernAreaInput &&
+  bernRhoInput &&
+  bernV1Val &&
+  bernAreaVal &&
+  bernRhoVal &&
+  bernV2El &&
+  bernDpEl
+) {
+  const ctx = bernoulliCanvas.getContext("2d");
+  let particleT = 0;
+
+  const calcBern = () => {
+    const v1 = Number(bernV1Input.value);
+    const ratio = Number(bernAreaInput.value);
+    const rho = Number(bernRhoInput.value);
+    const v2 = v1 * ratio;
+    const dp = 0.5 * rho * (v2 * v2 - v1 * v1);
+
+    bernV1Val.textContent = String(v1);
+    bernAreaVal.textContent = ratio.toFixed(1);
+    bernRhoVal.textContent = String(rho);
+    bernV2El.textContent = `${v2.toFixed(1)} m/s`;
+    bernDpEl.textContent = `${dp.toFixed(1)} Pa`;
+
+    return { v1, v2, ratio, rho, dp };
+  };
+
+  const drawBern = () => {
+    const data = calcBern();
+    const width = bernoulliCanvas.width;
+    const height = bernoulliCanvas.height;
+    const midY = height / 2;
+    const leftH = 110;
+    const rightH = leftH / data.ratio;
+
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = "#f6f7f9";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.fillStyle = "#d7dde5";
+    ctx.beginPath();
+    ctx.moveTo(40, midY - leftH);
+    ctx.lineTo(width * 0.38, midY - leftH);
+    ctx.lineTo(width * 0.55, midY - rightH);
+    ctx.lineTo(width - 40, midY - rightH);
+    ctx.lineTo(width - 40, midY + rightH);
+    ctx.lineTo(width * 0.55, midY + rightH);
+    ctx.lineTo(width * 0.38, midY + leftH);
+    ctx.lineTo(40, midY + leftH);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "#16181d";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    particleT = (particleT + 0.01 + data.v1 * 0.002) % 1;
+    for (let i = 0; i < 8; i += 1) {
+      const t = (particleT + i / 8) % 1;
+      let x;
+      let amp;
+      if (t < 0.4) {
+        x = 50 + t * (width * 0.7);
+        amp = leftH * 0.45;
+      } else {
+        x = 50 + t * (width * 0.7);
+        amp = rightH * 0.45;
+      }
+      const y = midY + Math.sin(t * 20) * amp * 0.35;
+      ctx.fillStyle = "#22262e";
       ctx.beginPath();
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, height);
+      ctx.arc(x, y, 3.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.fillStyle = "#6a707a";
+    ctx.font = "500 12px Noto Sans KR, sans-serif";
+    ctx.fillText(`v₁ ${data.v1} m/s`, 50, midY - leftH - 12);
+    ctx.fillText(`v₂ ${data.v2.toFixed(1)} m/s`, width - 140, midY - rightH - 12);
+    ctx.fillText("A₁", 70, midY + 6);
+    ctx.fillText("A₂", width - 90, midY + 6);
+
+    requestAnimationFrame(drawBern);
+  };
+
+  [bernV1Input, bernAreaInput, bernRhoInput].forEach((input) =>
+    input.addEventListener("input", calcBern)
+  );
+  calcBern();
+  requestAnimationFrame(drawBern);
+}
+
+const magnetCanvas = document.querySelector("#magnet-canvas");
+const magnetTurnsInput = document.querySelector("#magnet-turns");
+const magnetCurrentInput = document.querySelector("#magnet-current");
+const magnetCoreInput = document.querySelector("#magnet-core");
+const magnetTurnsVal = document.querySelector("#magnet-turns-val");
+const magnetCurrentVal = document.querySelector("#magnet-current-val");
+const magnetCoreVal = document.querySelector("#magnet-core-val");
+const magnetForceEl = document.querySelector("#magnet-force");
+
+if (
+  magnetCanvas &&
+  magnetTurnsInput &&
+  magnetCurrentInput &&
+  magnetCoreInput &&
+  magnetTurnsVal &&
+  magnetCurrentVal &&
+  magnetCoreVal &&
+  magnetForceEl
+) {
+  const ctx = magnetCanvas.getContext("2d");
+  let pulse = 0;
+
+  const calcMagnet = () => {
+    const n = Number(magnetTurnsInput.value);
+    const i = Number(magnetCurrentInput.value);
+    const core = Number(magnetCoreInput.value);
+    const force = n * i * core * 0.05;
+
+    magnetTurnsVal.textContent = String(n);
+    magnetCurrentVal.textContent = i.toFixed(1);
+    magnetCoreVal.textContent = String(core);
+    magnetForceEl.textContent = `${force.toFixed(1)}`;
+
+    return { n, i, core, force };
+  };
+
+  const drawMagnet = () => {
+    const data = calcMagnet();
+    const width = magnetCanvas.width;
+    const height = magnetCanvas.height;
+    pulse += 0.05;
+    const strength = Math.min(data.force / 40, 1);
+
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = "#f6f7f9";
+    ctx.fillRect(0, 0, width, height);
+
+    const cx = width * 0.42;
+    const cy = height / 2;
+
+    ctx.fillStyle = "#9aa3ad";
+    ctx.fillRect(cx - 18, cy - 70, 36, 140);
+
+    const coils = Math.min(Math.round(data.n / 10), 18);
+    for (let i = 0; i < coils; i += 1) {
+      const y = cy - 60 + i * (120 / Math.max(coils - 1, 1));
+      ctx.strokeStyle = "#16181d";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.ellipse(cx, y, 34, 8, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
 
-    drawGear(x1, y, r1, drive, angle, "#dfe3e8");
-    drawGear(x2, y, r2, driven, -angle * (drive / driven), "#cfd5dd");
-
-    ctx.fillStyle = "#16181d";
-    ctx.font = "600 14px Syne, sans-serif";
-    ctx.fillText("Drive", x1 - 18, y + r1 + 28);
-    ctx.fillText("Driven", x2 - 22, y + r2 + 28);
-    ctx.fillStyle = "#6a707a";
-    ctx.font = "500 12px Noto Sans KR, sans-serif";
-    ctx.fillText(`i = ${ratio.toFixed(2)}`, width / 2 - 22, 28);
-
-    requestAnimationFrame(render);
-  };
-
-  const sync = () => {
-    readValues();
-  };
-
-  [teethDriveInput, teethDrivenInput, inputRpmInput].forEach((input) => {
-    input.addEventListener("input", sync);
-  });
-
-  gearToggle.addEventListener("click", () => {
-    playing = !playing;
-    gearToggle.textContent = playing ? "일시정지" : "재생";
-    if (playing) lastTime = 0;
-  });
-
-  sync();
-  requestAnimationFrame(render);
-}
-
-const leverCanvas = document.querySelector("#lever-canvas");
-const leftForceInput = document.querySelector("#left-force");
-const leftDistInput = document.querySelector("#left-dist");
-const rightForceInput = document.querySelector("#right-force");
-const rightDistInput = document.querySelector("#right-dist");
-const leftForceVal = document.querySelector("#left-force-val");
-const leftDistVal = document.querySelector("#left-dist-val");
-const rightForceVal = document.querySelector("#right-force-val");
-const rightDistVal = document.querySelector("#right-dist-val");
-const leftMomentEl = document.querySelector("#left-moment");
-const rightMomentEl = document.querySelector("#right-moment");
-const balanceStateEl = document.querySelector("#balance-state");
-
-if (
-  leverCanvas &&
-  leftForceInput &&
-  leftDistInput &&
-  rightForceInput &&
-  rightDistInput &&
-  leftForceVal &&
-  leftDistVal &&
-  rightForceVal &&
-  rightDistVal &&
-  leftMomentEl &&
-  rightMomentEl &&
-  balanceStateEl
-) {
-  const lctx = leverCanvas.getContext("2d");
-  let tilt = 0;
-
-  const readLever = () => {
-    const lf = Number(leftForceInput.value);
-    const ld = Number(leftDistInput.value);
-    const rf = Number(rightForceInput.value);
-    const rd = Number(rightDistInput.value);
-    const leftMoment = (lf * ld) / 100;
-    const rightMoment = (rf * rd) / 100;
-    const diff = rightMoment - leftMoment;
-    const balanced = Math.abs(diff) < 0.35;
-
-    leftForceVal.textContent = String(lf);
-    leftDistVal.textContent = String(ld);
-    rightForceVal.textContent = String(rf);
-    rightDistVal.textContent = String(rd);
-    leftMomentEl.textContent = `${leftMoment.toFixed(1)} N·m`;
-    rightMomentEl.textContent = `${rightMoment.toFixed(1)} N·m`;
-    balanceStateEl.textContent = balanced ? "평형" : diff > 0 ? "오른쪽↓" : "왼쪽↓";
-    balanceStateEl.classList.toggle("is-balance", balanced);
-    balanceStateEl.classList.toggle("is-unbalance", !balanced);
-
-    return { lf, ld, rf, rd, leftMoment, rightMoment, diff, balanced };
-  };
-
-  const drawLever = () => {
-    const { lf, ld, rf, rd, diff, balanced } = readLever();
-    const width = leverCanvas.width;
-    const height = leverCanvas.height;
-    const cx = width / 2;
-    const cy = height * 0.58;
-    const targetTilt = balanced ? 0 : Math.max(-0.28, Math.min(0.28, diff * 0.02));
-    tilt += (targetTilt - tilt) * 0.12;
-
-    const maxDist = 80;
-    const arm = width * 0.34;
-    const leftX = -arm * (ld / maxDist);
-    const rightX = arm * (rd / maxDist);
-
-    lctx.clearRect(0, 0, width, height);
-    lctx.fillStyle = "#f6f7f9";
-    lctx.fillRect(0, 0, width, height);
-
-    lctx.strokeStyle = "rgba(22, 24, 29, 0.08)";
-    for (let x = 0; x < width; x += 24) {
-      lctx.beginPath();
-      lctx.moveTo(x, 0);
-      lctx.lineTo(x, height);
-      lctx.stroke();
+    for (let i = 0; i < 5; i += 1) {
+      const r = 50 + i * 18 + Math.sin(pulse + i) * 2;
+      ctx.strokeStyle = `rgba(22,24,29,${0.15 + strength * 0.2})`;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, -0.8, 0.8);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, Math.PI - 0.8, Math.PI + 0.8);
+      ctx.stroke();
     }
 
-    lctx.fillStyle = "#16181d";
-    lctx.beginPath();
-    lctx.moveTo(cx, cy + 8);
-    lctx.lineTo(cx - 26, cy + 70);
-    lctx.lineTo(cx + 26, cy + 70);
-    lctx.closePath();
-    lctx.fill();
+    const clipX = width * 0.72;
+    const lift = strength * 50;
+    ctx.fillStyle = "#22262e";
+    ctx.fillRect(clipX - 16, cy + 40 - lift, 32, 28);
+    ctx.strokeStyle = "#16181d";
+    ctx.beginPath();
+    ctx.moveTo(cx + 40, cy);
+    ctx.lineTo(clipX, cy + 40 - lift);
+    ctx.stroke();
 
-    lctx.save();
-    lctx.translate(cx, cy);
-    lctx.rotate(tilt);
+    ctx.fillStyle = "#6a707a";
+    ctx.font = "500 12px Noto Sans KR, sans-serif";
+    ctx.fillText(`N=${data.n}, I=${data.i.toFixed(1)}A`, 20, 28);
+    ctx.fillText("상대 자기력 ↑", 20, 48);
 
-    lctx.fillStyle = "#cfd5dd";
-    lctx.fillRect(-arm - 10, -8, arm * 2 + 20, 16);
-    lctx.strokeStyle = "#16181d";
-    lctx.lineWidth = 2;
-    lctx.strokeRect(-arm - 10, -8, arm * 2 + 20, 16);
-
-    const drawWeight = (x, force, label) => {
-      const size = 18 + force * 0.35;
-      lctx.beginPath();
-      lctx.moveTo(x, 8);
-      lctx.lineTo(x, 28);
-      lctx.stroke();
-      lctx.fillStyle = "#16181d";
-      lctx.fillRect(x - size / 2, 28, size, size * 0.75);
-      lctx.fillStyle = "#ffffff";
-      lctx.font = "600 12px Syne, sans-serif";
-      lctx.textAlign = "center";
-      lctx.fillText(`${force}N`, x, 28 + size * 0.5);
-      lctx.fillStyle = "#6a707a";
-      lctx.font = "500 12px Noto Sans KR, sans-serif";
-      lctx.fillText(label, x, -18);
-    };
-
-    drawWeight(leftX, lf, "Left");
-    drawWeight(rightX, rf, "Right");
-
-    lctx.beginPath();
-    lctx.arc(0, 0, 7, 0, Math.PI * 2);
-    lctx.fillStyle = "#ffffff";
-    lctx.fill();
-    lctx.strokeStyle = "#16181d";
-    lctx.stroke();
-    lctx.restore();
-
-    lctx.fillStyle = "#6a707a";
-    lctx.font = "500 12px Noto Sans KR, sans-serif";
-    lctx.textAlign = "left";
-    lctx.fillText(`M = F × d`, 20, 28);
-
-    requestAnimationFrame(drawLever);
+    requestAnimationFrame(drawMagnet);
   };
 
-  [
-    leftForceInput,
-    leftDistInput,
-    rightForceInput,
-    rightDistInput,
-  ].forEach((input) => input.addEventListener("input", readLever));
+  [magnetTurnsInput, magnetCurrentInput, magnetCoreInput].forEach((input) =>
+    input.addEventListener("input", calcMagnet)
+  );
+  calcMagnet();
+  requestAnimationFrame(drawMagnet);
+}
 
-  readLever();
-  requestAnimationFrame(drawLever);
+const gyroCanvas = document.querySelector("#gyro-canvas");
+const gyroOmegaInput = document.querySelector("#gyro-omega");
+const gyroInertiaInput = document.querySelector("#gyro-inertia");
+const gyroTiltInput = document.querySelector("#gyro-tilt");
+const gyroOmegaVal = document.querySelector("#gyro-omega-val");
+const gyroInertiaVal = document.querySelector("#gyro-inertia-val");
+const gyroTiltVal = document.querySelector("#gyro-tilt-val");
+const gyroLEl = document.querySelector("#gyro-L");
+const gyroStabilityEl = document.querySelector("#gyro-stability");
+const gyroToggle = document.querySelector("#gyro-toggle");
+
+if (
+  gyroCanvas &&
+  gyroOmegaInput &&
+  gyroInertiaInput &&
+  gyroTiltInput &&
+  gyroOmegaVal &&
+  gyroInertiaVal &&
+  gyroTiltVal &&
+  gyroLEl &&
+  gyroStabilityEl &&
+  gyroToggle
+) {
+  const ctx = gyroCanvas.getContext("2d");
+  let angle = 0;
+  let playing = true;
+  let last = 0;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) {
+    playing = false;
+    gyroToggle.textContent = "재생";
+  }
+
+  const calcGyro = () => {
+    const omegaRpm = Number(gyroOmegaInput.value);
+    const inertia = Number(gyroInertiaInput.value);
+    const tilt = Number(gyroTiltInput.value);
+    const omega = (omegaRpm * Math.PI * 2) / 60;
+    const L = inertia * omega;
+    const stability = L / 50;
+
+    gyroOmegaVal.textContent = String(omegaRpm);
+    gyroInertiaVal.textContent = String(inertia);
+    gyroTiltVal.textContent = String(tilt);
+    gyroLEl.textContent = `${L.toFixed(0)}`;
+    gyroStabilityEl.textContent =
+      stability > 8 ? "높음" : stability > 3 ? "보통" : "낮음";
+
+    return { omegaRpm, inertia, tilt, omega, L, stability };
+  };
+
+  const drawGyro = (time = 0) => {
+    const data = calcGyro();
+    const width = gyroCanvas.width;
+    const height = gyroCanvas.height;
+
+    if (playing) {
+      const dt = last ? Math.min((time - last) / 1000, 0.05) : 0;
+      angle += data.omega * dt * 0.2;
+    }
+    last = time;
+
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = "#f6f7f9";
+    ctx.fillRect(0, 0, width, height);
+
+    const cx = width / 2;
+    const cy = height / 2;
+    const tiltRad = (data.tilt * Math.PI) / 180;
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(tiltRad);
+
+    ctx.strokeStyle = "#16181d";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(0, -90);
+    ctx.lineTo(0, 90);
+    ctx.stroke();
+
+    ctx.save();
+    ctx.rotate(angle);
+    ctx.strokeStyle = "#22262e";
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 70, 22, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.strokeStyle = "#9aa3ad";
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 6; i += 1) {
+      const a = (i * Math.PI) / 3;
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(a) * 60, Math.sin(a) * 18);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    ctx.strokeStyle = "#4a90c2";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, -110);
+    ctx.stroke();
+    ctx.fillStyle = "#4a90c2";
+    ctx.beginPath();
+    ctx.moveTo(-6, -100);
+    ctx.lineTo(0, -112);
+    ctx.lineTo(6, -100);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = "#6a707a";
+    ctx.font = "500 12px Noto Sans KR, sans-serif";
+    ctx.fillText("L = Iω", 20, 28);
+    ctx.fillText(`ω ${data.omegaRpm} rpm`, 20, 48);
+
+    requestAnimationFrame(drawGyro);
+  };
+
+  [gyroOmegaInput, gyroInertiaInput, gyroTiltInput].forEach((input) =>
+    input.addEventListener("input", calcGyro)
+  );
+  gyroToggle.addEventListener("click", () => {
+    playing = !playing;
+    gyroToggle.textContent = playing ? "일시정지" : "재생";
+    if (playing) last = 0;
+  });
+
+  calcGyro();
+  requestAnimationFrame(drawGyro);
 }
