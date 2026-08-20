@@ -1,1036 +1,223 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>안주은 — Portfolio</title>
+    <meta name="theme-color" content="#f7f6f2" />
     <meta
       name="description"
-      content="기계공학을 지망하는 고등학생 안주은의 개인 포트폴리오입니다."
+      content="오늘 할 일과 학습 진도를 한눈에 관리하는 학생용 플래너"
     />
+    <title>STUDYFLOW — 학생 플래너</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-    <header class="site-header" id="top">
-      <div class="wrap header-bar">
-        <a class="logo" href="#top">
-          <span class="logo-mark" aria-hidden="true">JE</span>
-          <span>안주은</span>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Studyflow 홈">
+          <span class="brand-mark"><i data-lucide="check"></i></span>
+          <span>STUDYFLOW</span>
         </a>
 
-        <button
-          class="menu-btn"
-          type="button"
-          aria-expanded="false"
-          aria-controls="primary-nav"
-          aria-label="메뉴 열기"
-        >
-          <span></span>
-          <span></span>
-        </button>
-
-        <nav class="nav" id="primary-nav" aria-label="주요">
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#lab">Lab</a>
-          <a href="#laws">Laws</a>
-          <a href="#timeline">Timeline</a>
-          <a href="#projects">Projects</a>
-          <a href="#research">Research</a>
-          <a href="#reading">Reading</a>
-          <a href="#contact">Contact</a>
+        <nav class="main-nav" aria-label="주요 메뉴">
+          <button class="nav-item is-active" type="button" data-view="today">
+            <i data-lucide="layout-grid"></i><span>오늘</span>
+          </button>
+          <button class="nav-item" type="button" data-view="week">
+            <i data-lucide="calendar-days"></i><span>주간 계획</span>
+          </button>
+          <button class="nav-item" type="button" data-view="subjects">
+            <i data-lucide="book-open"></i><span>과목</span>
+          </button>
+          <button class="nav-item" type="button" data-view="focus">
+            <i data-lucide="timer"></i><span>집중 모드</span>
+          </button>
         </nav>
-      </div>
-    </header>
 
-    <main>
-      <section class="hero">
-        <div class="hero-bg" aria-hidden="true">
-          <img
-            src="images/hero-option-workshop.jpg"
-            alt=""
-            width="1920"
-            height="1080"
-          />
+        <div class="sidebar-bottom">
+          <div class="mini-goal">
+            <span class="mini-goal-icon"><i data-lucide="flame"></i></span>
+            <div>
+              <strong>7일 연속 학습 중!</strong>
+              <span>꾸준함이 실력을 만들어요</span>
+            </div>
+          </div>
+          <button class="profile" type="button">
+            <span class="avatar">민</span>
+            <span><strong>김민준</strong><small>고등학교 2학년</small></span>
+            <i data-lucide="chevrons-up-down"></i>
+          </button>
         </div>
-        <div class="wrap hero-copy">
-          <p class="name">안주은</p>
-          <h1>실험하고, 기록하고, 설계로 연결합니다.</h1>
-          <p class="lead">
-            기계공학을 지망하는 고등학생입니다. 물리 동아리 실험과 에너지·유체·전자기
-            탐구를 통해 운동 법칙과 공학 원리를 배웁니다.
-          </p>
-          <div class="actions">
-            <a class="button primary" href="#projects">프로젝트 보기</a>
-            <a class="button secondary" href="#contact">연락하기</a>
-          </div>
-        </div>
-      </section>
+      </aside>
 
-      <section class="section" id="about">
-        <div class="wrap about-grid about-grid-single">
-          <div class="section-head">
-            <h2>About</h2>
-            <p>물리 실험과 기계공학 탐구로 원리를 확인하는 학생입니다.</p>
-          </div>
-          <div class="about-content reveal">
-            <p>
-              물리 동아리에서 번지점프 운동 예측 실험을 하며 탄성력과 중력을
-              분석하고, 안전한 줄 길이를 계산해 보았습니다. 실험 결과는 표와
-              그래프로 정리해 보고서로 남깁니다.
-            </p>
-            <p>
-              탐구의 기초로 뉴턴 법칙(F=ma, 작용·반작용), 에너지·운동량·전하
-              보존, 열역학 법칙을 두고, 제동거리·태양광·베르누이·전자석·
-              자이로스코프·물로켓 활동에 적용하며 기계공학 진로와 연결하고
-              있습니다.
-            </p>
-            <ul class="about-points">
-              <li>관심 분야: 역학, 에너지, 유체, 전자기, 자세 제어</li>
-              <li>활동: 물리 동아리 실험, 탐구 보고서, 기술·기사 분석</li>
-              <li>목표: 기계공학 전공 진학</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      <main class="main-content">
+        <header class="mobile-header">
+          <a class="brand" href="#"><span class="brand-mark"><i data-lucide="check"></i></span>STUDYFLOW</a>
+          <button class="icon-btn" id="mobile-menu" type="button" aria-label="메뉴 열기">
+            <i data-lucide="menu"></i>
+          </button>
+        </header>
 
-      <section class="section skills-section" id="skills">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Skills</h2>
-            <p>실험·탐구·학습에서 키우고 있는 역량입니다.</p>
-          </div>
-
-          <div class="skills-grid">
-            <article class="skill-card reveal">
-              <h3>Experiment</h3>
-              <div class="skill" data-level="80">
-                <div class="skill-top"><span>실험 설계 · 측정</span><span>80%</span></div>
-                <div class="skill-bar"><i></i></div>
-              </div>
-              <div class="skill" data-level="75">
-                <div class="skill-top"><span>데이터 표 · 그래프</span><span>75%</span></div>
-                <div class="skill-bar"><i></i></div>
-              </div>
-            </article>
-
-            <article class="skill-card reveal">
-              <h3>Analysis</h3>
-              <div class="skill" data-level="78">
-                <div class="skill-top"><span>역학 · 운동 법칙</span><span>78%</span></div>
-                <div class="skill-bar"><i></i></div>
-              </div>
-              <div class="skill" data-level="70">
-                <div class="skill-top"><span>수학 모델링</span><span>70%</span></div>
-                <div class="skill-bar"><i></i></div>
-              </div>
-            </article>
-
-            <article class="skill-card reveal">
-              <h3>Research</h3>
-              <div class="skill" data-level="72">
-                <div class="skill-top"><span>기술 조사 · 정리</span><span>72%</span></div>
-                <div class="skill-bar"><i></i></div>
-              </div>
-              <div class="skill" data-level="68">
-                <div class="skill-top"><span>영어 기사 분석</span><span>68%</span></div>
-                <div class="skill-bar"><i></i></div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section lab-section" id="lab">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Mini Lab</h2>
-            <p>
-              뉴턴 법칙·보존 법칙·열역학 법칙을 바탕으로, 번지점프·제동거리·
-              태양광·베르누이·전자석·자이로스코프 탐구를 바로 확인해 보는
-              미니 시뮬레이션입니다.
-            </p>
-          </div>
-
-          <h3 class="lab-subtitle">01. 제동거리 예측 시뮬레이터</h3>
-          <div class="lab-panel reveal">
-            <div class="lab-canvas-wrap">
-              <canvas id="brake-canvas" width="640" height="360" aria-label="제동거리 예측 시뮬레이션"></canvas>
+        <section class="view is-visible" id="today-view">
+          <div class="page-head">
+            <div>
+              <p class="eyebrow" id="today-date">2026년 8월 20일 목요일</p>
+              <h1>좋은 저녁이에요, 민준님! <span>👋</span></h1>
+              <p>오늘도 한 걸음씩, 목표에 가까워져 봐요.</p>
             </div>
-
-            <div class="lab-controls">
-              <label>
-                초기 속도 (km/h)
-                <input id="brake-speed" type="range" min="20" max="120" value="60" />
-                <span id="brake-speed-val">60</span>
-              </label>
-              <label>
-                감속도 (m/s²)
-                <input id="brake-decel" type="range" min="2" max="10" step="0.5" value="6" />
-                <span id="brake-decel-val">6.0</span>
-              </label>
-              <label>
-                반응 시간 (s)
-                <input id="brake-reaction" type="range" min="0.5" max="2" step="0.1" value="1.0" />
-                <span id="brake-reaction-val">1.0</span>
-              </label>
-
-              <dl class="lab-stats">
-                <div>
-                  <dt>제동거리</dt>
-                  <dd id="brake-distance">—</dd>
-                </div>
-                <div>
-                  <dt>정지 시간</dt>
-                  <dd id="brake-time">—</dd>
-                </div>
-                <div>
-                  <dt>관계</dt>
-                  <dd id="brake-note">d ∝ v²</dd>
-                </div>
-              </dl>
-              <p class="lab-note">
-                <strong>관련 법칙:</strong> 뉴턴 제2법칙(F=ma), 에너지 보존 —
-                감속 a로 운동에너지가 일로 바뀌며 제동거리 d∝v² 관계가
-                나타납니다.
-              </p>
-            </div>
-          </div>
-
-          <h3 class="lab-subtitle">02. 태양광 패널 각도 시뮬레이터</h3>
-          <div class="lab-panel reveal">
-            <div class="lab-canvas-wrap">
-              <canvas id="solar-canvas" width="640" height="360" aria-label="태양광 패널 각도 시뮬레이션"></canvas>
-            </div>
-
-            <div class="lab-controls">
-              <label>
-                패널 각도 (°)
-                <input id="solar-angle" type="range" min="0" max="90" value="30" />
-                <span id="solar-angle-val">30</span>
-              </label>
-              <label>
-                태양 고도 (°)
-                <input id="sun-altitude" type="range" min="10" max="90" value="55" />
-                <span id="sun-altitude-val">55</span>
-              </label>
-              <label>
-                기준 발전량 (W)
-                <input id="solar-base" type="range" min="50" max="300" value="150" />
-                <span id="solar-base-val">150</span>
-              </label>
-
-              <dl class="lab-stats">
-                <div>
-                  <dt>입사 효율</dt>
-                  <dd id="solar-efficiency">—</dd>
-                </div>
-                <div>
-                  <dt>예상 발전량</dt>
-                  <dd id="solar-power">—</dd>
-                </div>
-                <div>
-                  <dt>권장 각도</dt>
-                  <dd id="solar-best">—</dd>
-                </div>
-              </dl>
-              <p class="lab-note">
-                <strong>관련 법칙:</strong> 에너지 보존(열역학 제1법칙과 연결) —
-                빛 에너지가 전기 에너지로 전환되며, 입사각에 따라 전달 효율이
-                달라집니다.
-              </p>
-            </div>
-          </div>
-
-          <h3 class="lab-subtitle">03. 번지점프 탄성·중력 시뮬레이터</h3>
-          <div class="lab-panel reveal">
-            <div class="lab-canvas-wrap">
-              <canvas id="bungee-canvas" width="640" height="360" aria-label="번지점프 탄성 중력 시뮬레이션"></canvas>
-            </div>
-            <div class="lab-controls">
-              <label>
-                질량 (kg)
-                <input id="bungee-mass" type="range" min="40" max="100" value="60" />
-                <span id="bungee-mass-val">60</span>
-              </label>
-              <label>
-                줄 탄성계수 k (N/m)
-                <input id="bungee-k" type="range" min="40" max="200" value="90" />
-                <span id="bungee-k-val">90</span>
-              </label>
-              <label>
-                줄 길이 L (m)
-                <input id="bungee-length" type="range" min="10" max="40" value="20" />
-                <span id="bungee-length-val">20</span>
-              </label>
-              <label>
-                낙하 높이 H (m)
-                <input id="bungee-height" type="range" min="20" max="80" value="50" />
-                <span id="bungee-height-val">50</span>
-              </label>
-              <dl class="lab-stats">
-                <div>
-                  <dt>최대 신장</dt>
-                  <dd id="bungee-stretch">—</dd>
-                </div>
-                <div>
-                  <dt>최저점 깊이</dt>
-                  <dd id="bungee-depth">—</dd>
-                </div>
-                <div>
-                  <dt>안전 여유</dt>
-                  <dd id="bungee-safety">—</dd>
-                </div>
-              </dl>
-              <p class="lab-note">
-                <strong>관련 법칙:</strong> 에너지 보존, 뉴턴 제2법칙 —
-                중력 퍼텐셜이 탄성 퍼텐셜(½kx²)로 바뀌며, mg(L+x)=½kx²로 최대
-                신장을 구합니다.
-              </p>
-            </div>
-          </div>
-
-          <h3 class="lab-subtitle">04. 베르누이 법칙 시뮬레이터</h3>
-          <div class="lab-panel reveal">
-            <div class="lab-canvas-wrap">
-              <canvas id="bernoulli-canvas" width="640" height="360" aria-label="베르누이 법칙 시뮬레이션"></canvas>
-            </div>
-            <div class="lab-controls">
-              <label>
-                넓은 관 속도 v₁ (m/s)
-                <input id="bern-v1" type="range" min="1" max="20" value="5" />
-                <span id="bern-v1-val">5</span>
-              </label>
-              <label>
-                면적비 A₁/A₂
-                <input id="bern-area" type="range" min="1.5" max="5" step="0.1" value="2.5" />
-                <span id="bern-area-val">2.5</span>
-              </label>
-              <label>
-                유체 밀도 ρ (kg/m³)
-                <input id="bern-rho" type="range" min="1" max="1000" value="1.2" />
-                <span id="bern-rho-val">1.2</span>
-              </label>
-              <dl class="lab-stats">
-                <div>
-                  <dt>좁은 관 속도 v₂</dt>
-                  <dd id="bern-v2">—</dd>
-                </div>
-                <div>
-                  <dt>압력 차이 ΔP</dt>
-                  <dd id="bern-dp">—</dd>
-                </div>
-                <div>
-                  <dt>관계</dt>
-                  <dd>P+½ρv²</dd>
-                </div>
-              </dl>
-              <p class="lab-note">
-                <strong>관련 법칙:</strong> 에너지 보존 —
-                연속 방정식(A₁v₁=A₂v₂)과 베르누이 정리(P+½ρv²)로 속도와 압력
-                변화를 설명합니다.
-              </p>
-            </div>
-          </div>
-
-          <h3 class="lab-subtitle">05. 전자석 자기력 시뮬레이터</h3>
-          <div class="lab-panel reveal">
-            <div class="lab-canvas-wrap">
-              <canvas id="magnet-canvas" width="640" height="360" aria-label="전자석 자기력 시뮬레이션"></canvas>
-            </div>
-            <div class="lab-controls">
-              <label>
-                코일 감은 수 N
-                <input id="magnet-turns" type="range" min="10" max="200" value="80" />
-                <span id="magnet-turns-val">80</span>
-              </label>
-              <label>
-                전류 I (A)
-                <input id="magnet-current" type="range" min="0.2" max="5" step="0.1" value="1.5" />
-                <span id="magnet-current-val">1.5</span>
-              </label>
-              <label>
-                철심 계수
-                <input id="magnet-core" type="range" min="1" max="10" value="4" />
-                <span id="magnet-core-val">4</span>
-              </label>
-              <dl class="lab-stats">
-                <div>
-                  <dt>상대 자기력</dt>
-                  <dd id="magnet-force">—</dd>
-                </div>
-                <div>
-                  <dt>관계</dt>
-                  <dd>F ∝ N·I</dd>
-                </div>
-                <div>
-                  <dt>적용</dt>
-                  <dd>모터·전자기기</dd>
-                </div>
-              </dl>
-              <p class="lab-note">
-                <strong>관련 법칙:</strong> 전하 보존, 뉴턴 제3법칙 —
-                전류·코일이 만드는 자기력과 철편에 작용하는 힘·반작용을
-                F∝N·I 관계로 단순화했습니다.
-              </p>
-            </div>
-          </div>
-
-          <h3 class="lab-subtitle">06. 자이로스코프 · 각운동량 시뮬레이터</h3>
-          <div class="lab-panel reveal">
-            <div class="lab-canvas-wrap">
-              <canvas id="gyro-canvas" width="640" height="360" aria-label="자이로스코프 각운동량 시뮬레이션"></canvas>
-              <div class="lab-play">
-                <button class="button secondary" type="button" id="gyro-toggle">일시정지</button>
-              </div>
-            </div>
-            <div class="lab-controls">
-              <label>
-                회전 속도 ω (rpm)
-                <input id="gyro-omega" type="range" min="100" max="3000" step="50" value="1200" />
-                <span id="gyro-omega-val">1200</span>
-              </label>
-              <label>
-                관성모멘트 I
-                <input id="gyro-inertia" type="range" min="1" max="10" value="4" />
-                <span id="gyro-inertia-val">4</span>
-              </label>
-              <label>
-                기울임 각도 (°)
-                <input id="gyro-tilt" type="range" min="0" max="40" value="15" />
-                <span id="gyro-tilt-val">15</span>
-              </label>
-              <dl class="lab-stats">
-                <div>
-                  <dt>각운동량 L</dt>
-                  <dd id="gyro-L">—</dd>
-                </div>
-                <div>
-                  <dt>안정성</dt>
-                  <dd id="gyro-stability">—</dd>
-                </div>
-                <div>
-                  <dt>관계</dt>
-                  <dd>L = Iω</dd>
-                </div>
-              </dl>
-              <p class="lab-note">
-                <strong>관련 법칙:</strong> 운동량 보존(각운동량 L=Iω), 관성
-                법칙 — L이 클수록 자세가 잘 유지되며 드론·항공기 제어의
-                기초가 됩니다.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section laws-section" id="laws">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Core Laws</h2>
-            <p>
-              실험·탐구의 기초가 되는 뉴턴 법칙, 보존 법칙, 열역학 법칙입니다.
-            </p>
-          </div>
-
-          <div class="laws-grid">
-            <article class="law-group reveal">
-              <h3>뉴턴의 운동 법칙</h3>
-              <ul class="law-list">
-                <li>
-                  <strong>제1법칙 (관성의 법칙)</strong>
-                  <p>힘이 없으면 물체는 원래 상태를 유지합니다.</p>
-                  <p class="law-apply">적용: 자이로스코프 자세 유지, 등속 운동 구간</p>
-                </li>
-                <li>
-                  <strong>제2법칙 (가속도의 법칙)</strong>
-                  <p>힘은 질량과 가속도의 곱입니다. <span class="law-formula">F = ma</span></p>
-                  <p class="law-apply">적용: 제동거리(감속 a), 번지점프 하중</p>
-                </li>
-                <li>
-                  <strong>제3법칙 (작용과 반작용)</strong>
-                  <p>모든 작용에는 크기가 같고 방향이 반대인 반작용이 있습니다.</p>
-                  <p class="law-apply">적용: 물로켓 추진, 전자석이 철편을 당길 때의 힘 쌍</p>
-                </li>
-              </ul>
-            </article>
-
-            <article class="law-group reveal">
-              <h3>보존 법칙</h3>
-              <ul class="law-list">
-                <li>
-                  <strong>에너지 보존</strong>
-                  <p>에너지는 사라지거나 새로 생기지 않고 형태만 바뀝니다.</p>
-                  <p class="law-apply">적용: 번지점프, 제동, 태양광·베르누이</p>
-                </li>
-                <li>
-                  <strong>운동량 보존</strong>
-                  <p>고립된 계의 운동량 합은 일정하게 유지됩니다.</p>
-                  <p class="law-apply">적용: 자이로스코프 각운동량 L=Iω</p>
-                </li>
-                <li>
-                  <strong>전하 보존</strong>
-                  <p>전기의 총량은 항상 같습니다.</p>
-                  <p class="law-apply">적용: 전자석·전류 회로의 전하 흐름</p>
-                </li>
-              </ul>
-            </article>
-
-            <article class="law-group reveal">
-              <h3>열역학 법칙</h3>
-              <ul class="law-list">
-                <li>
-                  <strong>제0법칙</strong>
-                  <p>온도가 같은 두 물체는 열평형 상태에 있습니다.</p>
-                  <p class="law-apply">적용: 에너지·열 관련 측정 기준</p>
-                </li>
-                <li>
-                  <strong>제1법칙</strong>
-                  <p>에너지는 보존됩니다. (열역학적 버전)</p>
-                  <p class="law-apply">적용: 태양광 발전, 연료전지 조사</p>
-                </li>
-                <li>
-                  <strong>제2법칙</strong>
-                  <p>엔트로피(무질서도)는 항상 증가합니다.</p>
-                  <p class="law-apply">적용: 실제 제동·에너지 변환의 손실</p>
-                </li>
-                <li>
-                  <strong>제3법칙</strong>
-                  <p>절대영도(-273℃)에서 엔트로피는 0이 됩니다.</p>
-                  <p class="law-apply">적용: 극한 온도·에너지 연구의 이론 한계</p>
-                </li>
-              </ul>
-            </article>
-          </div>
-
-          <div class="law-links reveal">
-            <p>이론 → 활동 연결</p>
-            <ul>
-              <li><a href="#lab">Lab 01 제동거리</a> — F=ma, 에너지 보존</li>
-              <li><a href="#lab">Lab 02 태양광</a> — 에너지 보존, 열역학 제1법칙</li>
-              <li><a href="#lab">Lab 03 번지점프</a> — 에너지 보존, F=ma</li>
-              <li><a href="#lab">Lab 04 베르누이</a> — 에너지 보존</li>
-              <li><a href="#lab">Lab 05 전자석</a> — 전하 보존, 작용·반작용</li>
-              <li><a href="#lab">Lab 06 자이로스코프</a> — 관성, 운동량 보존</li>
-              <li><a href="#projects">Projects</a> — 위 법칙들을 실험·보고서로 확인</li>
-              <li><a href="#projects">물로켓</a> — 뉴턴 제2·제3법칙, 공기저항</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="timeline">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Activity Timeline</h2>
-            <p>동아리 실험·탐구·독서·기사 분석을 시간 흐름으로 정리했습니다.</p>
-          </div>
-
-          <ol class="activity-timeline reveal">
-            <li>
-              <div class="activity-date"><span>Club</span></div>
-              <div class="activity-card">
-                <h3>물리 동아리 — 번지점프 운동 예측</h3>
-                <p>탄성력·중력 관계를 분석하고 안전한 줄 길이를 계산해 보고서로 정리했습니다.</p>
-                <span class="activity-tag">Physics Club</span>
-              </div>
-            </li>
-            <li>
-              <div class="activity-date"><span>Explore</span></div>
-              <div class="activity-card">
-                <h3>제동거리 · 태양광 · 베르누이 탐구</h3>
-                <p>이차함수 예측, 패널 각도별 발전량, 유체 속도와 압력 변화를 실험·비교했습니다.</p>
-                <span class="activity-tag">Inquiry</span>
-              </div>
-            </li>
-            <li>
-              <div class="activity-date"><span>Lab</span></div>
-              <div class="activity-card">
-                <h3>전자석 · 자이로스코프 실험</h3>
-                <p>코일·전류에 따른 자기력과 각운동량 보존을 확인하고 모터·드론 제어와 연결했습니다.</p>
-                <span class="activity-tag">Experiment</span>
-              </div>
-            </li>
-            <li>
-              <div class="activity-date"><span>Make</span></div>
-              <div class="activity-card">
-                <h3>물로켓 제작 및 발사 실험</h3>
-                <p>물·압축공기로 로켓을 설계·제작하고, 조건별 비행 성능을 비교하며 구조를 개선했습니다.</p>
-                <span class="activity-tag">Rocket</span>
-              </div>
-            </li>
-            <li>
-              <div class="activity-date"><span>Tech</span></div>
-              <div class="activity-card">
-                <h3>기계공학 기술 조사</h3>
-                <p>초소형 아연-공기 배터리, 암모니아 연료전지, CNT 연마, 반도체 패키징을 조사했습니다.</p>
-                <span class="activity-tag">Research</span>
-              </div>
-            </li>
-            <li>
-              <div class="activity-date"><span>Read</span></div>
-              <div class="activity-card">
-                <h3>공학 독서 · MIT News 분석</h3>
-                <p>공학·물리 도서를 읽고 MIT News 기사를 요약·번역하며 진로와 연결해 정리했습니다.</p>
-                <span class="activity-tag">Reading</span>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <section class="section" id="projects">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Projects</h2>
-            <p>물리 동아리 실험과 기계공학 관련 탐구 활동입니다.</p>
-          </div>
-
-          <div class="project-tools reveal">
-            <div class="filters" role="group" aria-label="프로젝트 필터">
-              <button class="filter-btn is-active" type="button" data-filter="all">전체</button>
-              <button class="filter-btn" type="button" data-filter="club">동아리</button>
-              <button class="filter-btn" type="button" data-filter="mechanics">역학</button>
-              <button class="filter-btn" type="button" data-filter="energy">에너지</button>
-              <button class="filter-btn" type="button" data-filter="fluid">유체</button>
-              <button class="filter-btn" type="button" data-filter="em">전자기</button>
-              <button class="filter-btn" type="button" data-filter="rocket">로켓</button>
-            </div>
-            <label class="search-field">
-              <span class="sr-only">프로젝트 검색</span>
-              <input
-                id="project-search"
-                type="search"
-                placeholder="프로젝트 검색..."
-                autocomplete="off"
-              />
-            </label>
-          </div>
-
-          <p class="project-count" id="project-count" aria-live="polite"></p>
-
-          <div class="cards" id="project-cards">
-            <article
-              class="card reveal"
-              data-category="club"
-              data-title="번지점프 운동 예측 실험"
-              data-detail="물리 동아리에서 번지점프 운동을 예측했습니다. 에너지 보존으로 중력 퍼텐셜과 탄성 퍼텐셜(½kx²)의 전환을 분석하고, 뉴턴 제2법칙(F=ma)로 안전한 줄 길이를 계산해 표·그래프 보고서로 정리했습니다."
-            >
-              <button class="card-open" type="button" aria-label="번지점프 운동 예측 실험 자세히 보기">
-                <figure class="card-media">
-                  <img
-                    src="images/bungee-jump.jpg"
-                    alt="다리에서 번지점프를 하는 모습"
-                    width="1200"
-                    height="900"
-                    loading="lazy"
-                  />
-                </figure>
-                <div class="card-body">
-                  <span>물리 동아리</span>
-                  <h3>번지점프 운동 예측 실험</h3>
-                  <p>
-                    에너지 보존·F=ma를 바탕으로 탄성력과 중력을 분석하고, 안전한
-                    줄 길이를 표·그래프로 정리한 보고서 실험입니다.
-                  </p>
-                  <span class="card-more">자세히 보기</span>
-                </div>
+            <div class="head-actions">
+              <button class="icon-btn notification-btn" type="button" aria-label="알림">
+                <i data-lucide="bell"></i><span></span>
               </button>
-            </article>
-
-            <article
-              class="card reveal"
-              data-category="mechanics"
-              data-title="자동차 제동거리와 속도"
-              data-detail="자동차 제동거리와 속도의 관계를 탐구했습니다. 뉴턴 제2법칙(F=ma)과 에너지 보존으로 감속 운동을 설명하고, 이차함수(d∝v²)로 제동거리를 예측하며 교통안전·기계 설계와 연결했습니다."
-            >
-              <button class="card-open" type="button" aria-label="자동차 제동거리와 속도 자세히 보기">
-                <figure class="card-media">
-                  <img
-                    src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=80"
-                    alt="도로 위 자동차"
-                    width="1200"
-                    height="800"
-                    loading="lazy"
-                  />
-                </figure>
-                <div class="card-body">
-                  <span>역학 · 안전</span>
-                  <h3>자동차 제동거리와 속도</h3>
-                  <p>
-                    F=ma·에너지 보존을 바탕으로 이차함수로 제동거리를 예측하고,
-                    교통안전과 기계 설계의 관계를 탐구했습니다.
-                  </p>
-                  <span class="card-more">자세히 보기</span>
-                </div>
-              </button>
-            </article>
-
-            <article
-              class="card reveal"
-              data-category="energy"
-              data-title="태양광 패널 각도와 발전 효율"
-              data-detail="패널 각도에 따른 발전량을 비교했습니다. 에너지 보존과 열역학 제1법칙 관점에서 빛 에너지가 전기 에너지로 바뀌는 과정을 보고, 친환경 에너지 시스템을 연구했습니다."
-            >
-              <button class="card-open" type="button" aria-label="태양광 패널 각도와 발전 효율 자세히 보기">
-                <figure class="card-media">
-                  <img
-                    src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1200&q=80"
-                    alt="태양광 패널"
-                    width="1200"
-                    height="800"
-                    loading="lazy"
-                  />
-                </figure>
-                <div class="card-body">
-                  <span>에너지</span>
-                  <h3>태양광 패널 각도와 발전 효율</h3>
-                  <p>
-                    패널 각도별 발전량을 비교하고 친환경 에너지 시스템 관점에서
-                    정리했습니다.
-                  </p>
-                  <span class="card-more">자세히 보기</span>
-                </div>
-              </button>
-            </article>
-
-            <article
-              class="card reveal"
-              data-category="fluid"
-              data-title="베르누이 법칙 실험"
-              data-detail="유체의 속도와 압력 변화를 확인하는 베르누이 실험을 진행했습니다. 에너지 보존(P+½ρv²)을 바탕으로 항공기 날개와 풍력발전에 적용되는 원리를 이해했습니다."
-            >
-              <button class="card-open" type="button" aria-label="베르누이 법칙 실험 자세히 보기">
-                <figure class="card-media">
-                  <img
-                    src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80"
-                    alt="항공기 날개"
-                    width="1200"
-                    height="800"
-                    loading="lazy"
-                  />
-                </figure>
-                <div class="card-body">
-                  <span>유체</span>
-                  <h3>베르누이 법칙 실험</h3>
-                  <p>
-                    유체 속도와 압력 변화를 확인하고, 항공기 날개·풍력발전 원리와
-                    연결했습니다.
-                  </p>
-                  <span class="card-more">자세히 보기</span>
-                </div>
-              </button>
-            </article>
-
-            <article
-              class="card reveal"
-              data-category="em"
-              data-title="전자석 제작 실험"
-              data-detail="전자석을 제작해 코일 수와 전류에 따른 자기력 변화를 측정했습니다. 전하 보존과 작용·반작용(뉴턴 제3법칙)을 바탕으로 모터·전자기기 원리를 이해했습니다."
-            >
-              <button class="card-open" type="button" aria-label="전자석 제작 실험 자세히 보기">
-                <figure class="card-media">
-                  <img
-                    src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&q=80"
-                    alt="전자기·실험실 장비"
-                    width="1200"
-                    height="800"
-                    loading="lazy"
-                  />
-                </figure>
-                <div class="card-body">
-                  <span>전자기</span>
-                  <h3>전자석 제작 실험</h3>
-                  <p>
-                    코일 수와 전류에 따른 자기력 변화를 측정하며 모터·전자기기
-                    원리를 이해했습니다.
-                  </p>
-                  <span class="card-more">자세히 보기</span>
-                </div>
-              </button>
-            </article>
-
-            <article
-              class="card reveal"
-              data-category="mechanics"
-              data-title="자이로스코프 실험"
-              data-detail="회전 운동과 각운동량 보존(L=Iω)을 확인하는 자이로스코프 실험을 진행했습니다. 관성 법칙과 운동량 보존을 드론·항공기 자세 제어와 연결해 탐구했습니다."
-            >
-              <button class="card-open" type="button" aria-label="자이로스코프 실험 자세히 보기">
-                <figure class="card-media">
-                  <img
-                    src="images/gyroscope.jpg"
-                    alt="실험용 자이로스코프"
-                    width="1200"
-                    height="900"
-                    loading="lazy"
-                  />
-                </figure>
-                <div class="card-body">
-                  <span>회전 역학</span>
-                  <h3>자이로스코프 실험</h3>
-                  <p>
-                    각운동량 보존을 확인하고 드론·항공기 자세 제어 기술과
-                    연결해 정리했습니다.
-                  </p>
-                  <span class="card-more">자세히 보기</span>
-                </div>
-              </button>
-            </article>
-
-            <article
-              class="card reveal"
-              data-category="rocket"
-              data-title="물로켓 제작 및 발사 실험"
-              data-detail="물과 압축 공기를 이용해 물로켓을 직접 설계·제작했습니다. 물의 양, 발사 각도, 공기압에 따른 비행거리와 비행 높이를 비교·분석하고, 뉴턴의 운동 법칙과 작용·반작용, 공기저항을 이해하며 비행 원리를 탐구했습니다. 실험 결과를 기록하고 조건별 성능을 비교해 로켓 구조와 발사 조건을 개선했습니다."
-            >
-              <button class="card-open" type="button" aria-label="물로켓 제작 및 발사 실험 자세히 보기">
-                <figure class="card-media">
-                  <img
-                    src="https://images.unsplash.com/photo-1517976487492-5750f3195933?auto=format&fit=crop&w=1200&q=80"
-                    alt="로켓 발사 장면"
-                    width="1200"
-                    height="800"
-                    loading="lazy"
-                  />
-                </figure>
-                <div class="card-body">
-                  <span>제작 · 역학</span>
-                  <h3>물로켓 제작 및 발사 실험</h3>
-                  <p>
-                    물·압축공기로 로켓을 설계·제작하고, 물양·각도·공기압에 따른
-                    비행 성능을 비교하며 작용·반작용 원리를 탐구했습니다.
-                  </p>
-                  <span class="card-more">자세히 보기</span>
-                </div>
-              </button>
-            </article>
-          </div>
-
-          <p class="empty-state" id="empty-state" hidden>검색 결과가 없습니다.</p>
-        </div>
-      </section>
-
-      <section class="section research-section" id="research">
-        <div class="wrap">
-          <div class="section-head">
-            <h2>Tech Research</h2>
-            <p>기계공학 관련 최신·핵심 기술을 조사·정리한 내용입니다.</p>
-          </div>
-          <div class="info-grid">
-            <article class="info-card reveal">
-              <span>Battery</span>
-              <h3>MIT 초소형 아연-공기 배터리</h3>
-              <p>초소형 아연-공기 배터리 기술을 조사하며 에너지 저장과 소형 기기 적용 가능성을 정리했습니다.</p>
-            </article>
-            <article class="info-card reveal">
-              <span>Fuel Cell</span>
-              <h3>암모니아 연료전지 (PCFC)</h3>
-              <p>암모니아를 활용한 연료전지(PCFC) 기술을 탐구하며 친환경 동력원으로서의 가능성을 살펴보았습니다.</p>
-            </article>
-            <article class="info-card reveal">
-              <span>Materials</span>
-              <h3>CNT 반도체 연마 기술</h3>
-              <p>탄소나노튜브(CNT) 기반 반도체 연마 기술을 조사하며 정밀 가공과 재료 공학의 접점을 이해했습니다.</p>
-            </article>
-            <article class="info-card reveal">
-              <span>Packaging</span>
-              <h3>반도체 패키징 기술</h3>
-              <p>반도체 패키징 기술을 조사하며 열·구조·신뢰성 측면에서 기계공학적 역할을 정리했습니다.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="reading">
-        <div class="wrap reading-layout">
-          <div class="section-head">
-            <h2>Reading & Articles</h2>
-            <p>기계공학 독서와 MIT News 영어 기사 분석입니다.</p>
-          </div>
-
-          <div class="reading-columns">
-            <div class="reading-block reveal">
-              <h3>기계공학 독서</h3>
-              <ul class="book-list">
-                <li>
-                  <strong>『공학이란 무엇인가』</strong>
-                  <p>공학의 사고방식과 문제 해결 과정을 이해하며 진로 방향을 구체화했습니다.</p>
-                </li>
-                <li>
-                  <strong>『파인만의 여섯 가지 물리 이야기』</strong>
-                  <p>물리 개념을 직관적으로 다시 정리하고 실험·탐구에 적용할 관점을 얻었습니다.</p>
-                </li>
-              </ul>
-            </div>
-
-            <div class="reading-block reveal">
-              <h3>영어 기사 분석</h3>
-              <ul class="book-list">
-                <li>
-                  <strong>MIT News — 기계공학 관련 기사</strong>
-                  <p>핵심 내용을 요약·번역하고, 기술의 활용 가능성과 자신의 진로를 연결해 정리했습니다.</p>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="faq">
-        <div class="wrap faq-grid">
-          <div class="section-head">
-            <h2>FAQ</h2>
-            <p>자주 받을 수 있는 질문을 모아 두었습니다.</p>
-          </div>
-
-          <div class="faq-list reveal">
-            <details class="faq-item" open>
-              <summary>왜 기계공학을 지망하나요?</summary>
-              <p>
-                실험으로 확인한 물리 원리가 실제 기계·에너지·제어 설계로
-                이어지는 점이 매력적입니다. 만들고 분석하며 배우는 과정이 잘
-                맞습니다.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>주로 어떤 활동을 하나요?</summary>
-              <p>
-                물리 동아리 실험, 제동거리·태양광·베르누이·전자석·자이로스코프
-                탐구, 기계공학 기술 조사, 독서와 MIT News 기사 분석을
-                중심으로 합니다.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>가장 인상 깊었던 활동은?</summary>
-              <p>
-                번지점프 운동 예측 실험입니다. 탄성력과 중력을 계산해 안전한 줄
-                길이를 찾고, 표·그래프로 결과를 보고서로 남긴 경험이 크게
-                남았습니다.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>기술 조사는 무엇을 보나요?</summary>
-              <p>
-                MIT 초소형 아연-공기 배터리, 암모니아 연료전지(PCFC), CNT 반도체
-                연마, 반도체 패키징 기술을 조사하며 기계공학과의 연결을
-                정리합니다.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>Mini Lab은 무엇을 보여주나요?</summary>
-              <p>
-                제동거리(d∝v²), 태양광 입사각, 번지점프 탄성·중력, 베르누이
-                정리, 전자석 F∝N·I, 자이로스코프 L=Iω처럼 탐구의 기초 이론을
-                미니 시뮬레이션으로 확인합니다.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>앞으로 더 배우고 싶은 분야는?</summary>
-              <p>
-                역학, 열·유체, 에너지 시스템, 자세 제어를 더 배우고 싶습니다.
-                실험 결과를 설계와 안전 문제로 확장하는 흐름에 관심이 있습니다.
-              </p>
-            </details>
-            <details class="faq-item">
-              <summary>협업이나 멘토링이 가능한가요?</summary>
-              <p>
-                실험·탐구 조언, 동아리 교류, 진로 관련 대화는 환영합니다.
-                Contact로 메시지를 남겨 주세요.
-              </p>
-            </details>
-          </div>
-        </div>
-      </section>
-
-      <section class="section contact" id="contact">
-        <div class="wrap contact-grid">
-          <div class="section-head">
-            <h2>Contact</h2>
-            <p>프로젝트 조언이나 궁금한 점이 있으시면 메시지를 남겨 주세요.</p>
-            <div class="contact-quick">
-              <p>이메일: <a href="mailto:juejue0619@gmail.com">juejue0619@gmail.com</a></p>
-              <button class="button secondary copy-btn" type="button" id="copy-email">
-                이메일 복사
+              <button class="primary-btn" id="open-task-modal" type="button">
+                <i data-lucide="plus"></i>할 일 추가
               </button>
             </div>
           </div>
 
-          <form class="form reveal" id="contact-form" novalidate>
-            <label>
-              이름
-              <input
-                id="name"
-                name="name"
-                type="text"
-                autocomplete="name"
-                required
-                placeholder="이름을 입력하세요"
-              />
-            </label>
-            <label>
-              이메일
-              <input
-                id="email"
-                name="email"
-                type="email"
-                autocomplete="email"
-                required
-                placeholder="email@example.com"
-              />
-            </label>
-            <label>
-              메시지
-              <textarea
-                id="message"
-                name="message"
-                rows="5"
-                required
-                placeholder="내용을 입력하세요"
-              ></textarea>
-            </label>
-            <button class="button primary" type="submit">보내기</button>
-            <p class="form-note" id="form-status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </section>
-    </main>
+          <section class="progress-card">
+            <div class="progress-copy">
+              <div class="section-label"><i data-lucide="target"></i>오늘의 목표</div>
+              <h2><strong id="completed-count">3</strong> / <span id="total-count">5</span> 완료</h2>
+              <p id="progress-message">아주 좋아요! 조금만 더 힘내요.</p>
+            </div>
+            <div class="progress-side">
+              <span id="progress-percent">60%</span>
+              <div class="progress-track"><div id="progress-bar"></div></div>
+            </div>
+            <span class="progress-doodle">✦</span>
+          </section>
 
-    <footer class="footer">
-      <div class="wrap footer-bar">
-        <p>© <span id="year"></span> 안주은</p>
-        <a href="#top">맨 위로</a>
-      </div>
-    </footer>
+          <div class="dashboard-grid">
+            <section class="task-panel panel">
+              <div class="panel-head">
+                <div>
+                  <h2>오늘의 할 일</h2>
+                  <p>계획한 일을 하나씩 완료해 보세요.</p>
+                </div>
+                <button class="text-btn" id="view-all" type="button">전체 보기 <i data-lucide="arrow-right"></i></button>
+              </div>
+              <div class="task-list" id="task-list" aria-live="polite"></div>
+              <button class="add-inline" id="add-inline" type="button">
+                <i data-lucide="plus"></i>새로운 할 일 추가
+              </button>
+            </section>
 
-    <button class="to-top" id="to-top" type="button" aria-label="맨 위로 이동">↑</button>
+            <aside class="right-column">
+              <section class="panel subject-panel">
+                <div class="panel-head compact">
+                  <div>
+                    <h2>과목별 진행률</h2>
+                    <p>이번 주 학습 현황이에요.</p>
+                  </div>
+                  <button class="more-btn" type="button" aria-label="더 보기"><i data-lucide="ellipsis"></i></button>
+                </div>
+                <div class="subject-list">
+                  <div class="subject-row" data-subject="수학">
+                    <span class="subject-icon math"><i data-lucide="sigma"></i></span>
+                    <div><div><strong>수학</strong><span>8 / 10</span></div><div class="mini-track"><i style="width: 80%"></i></div></div>
+                    <b>80%</b>
+                  </div>
+                  <div class="subject-row" data-subject="영어">
+                    <span class="subject-icon english"><i data-lucide="languages"></i></span>
+                    <div><div><strong>영어</strong><span>6 / 10</span></div><div class="mini-track"><i style="width: 60%"></i></div></div>
+                    <b>60%</b>
+                  </div>
+                  <div class="subject-row" data-subject="과학">
+                    <span class="subject-icon science"><i data-lucide="flask-conical"></i></span>
+                    <div><div><strong>과학</strong><span>4 / 8</span></div><div class="mini-track"><i style="width: 50%"></i></div></div>
+                    <b>50%</b>
+                  </div>
+                  <div class="subject-row" data-subject="국어">
+                    <span class="subject-icon korean"><i data-lucide="book-open-text"></i></span>
+                    <div><div><strong>국어</strong><span>3 / 6</span></div><div class="mini-track"><i style="width: 50%"></i></div></div>
+                    <b>50%</b>
+                  </div>
+                </div>
+              </section>
 
-    <div class="modal" id="project-modal" hidden>
-      <div class="modal-backdrop" data-close-modal></div>
-      <div
-        class="modal-panel"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="modal-title"
-      >
-        <button class="modal-close" type="button" data-close-modal aria-label="닫기">
-          ×
-        </button>
-        <img id="modal-image" alt="" width="900" height="600" />
-        <h3 id="modal-title"></h3>
-        <p id="modal-meta"></p>
-        <p id="modal-detail"></p>
-      </div>
+              <section class="quote-card">
+                <span class="quote-icon"><i data-lucide="sparkles"></i></span>
+                <blockquote>“성공은 매일 반복되는 작은 노력의 합이다.”</blockquote>
+                <p>— 로버트 콜리어</p>
+                <span class="quote-doodle">⌁⌁⌁</span>
+              </section>
+            </aside>
+          </div>
+
+          <section class="week-card panel">
+            <div class="panel-head compact">
+              <div>
+                <h2>이번 주</h2>
+                <p>학습 흐름을 한눈에 확인하세요.</p>
+              </div>
+              <button class="text-btn" data-go-week type="button">주간 계획 보기 <i data-lucide="arrow-right"></i></button>
+            </div>
+            <div class="week-strip" id="week-strip"></div>
+          </section>
+        </section>
+
+        <section class="view" id="week-view">
+          <div class="subpage-head">
+            <button class="back-btn" data-back type="button"><i data-lucide="arrow-left"></i></button>
+            <div><p class="eyebrow">WEEKLY PLAN</p><h1>주간 계획</h1><p>일주일의 학습 리듬을 미리 설계해 보세요.</p></div>
+          </div>
+          <div class="weekly-board panel" id="weekly-board"></div>
+        </section>
+
+        <section class="view" id="subjects-view">
+          <div class="subpage-head">
+            <button class="back-btn" data-back type="button"><i data-lucide="arrow-left"></i></button>
+            <div><p class="eyebrow">MY SUBJECTS</p><h1>과목별 학습</h1><p>목표와 진도를 과목별로 관리하세요.</p></div>
+          </div>
+          <div class="subject-cards">
+            <article class="subject-detail-card math-card"><span class="subject-icon math"><i data-lucide="sigma"></i></span><p>MATHEMATICS</p><h2>수학</h2><strong>80%</strong><div class="mini-track"><i style="width:80%"></i></div><span>이번 주 8개 완료</span></article>
+            <article class="subject-detail-card english-card"><span class="subject-icon english"><i data-lucide="languages"></i></span><p>ENGLISH</p><h2>영어</h2><strong>60%</strong><div class="mini-track"><i style="width:60%"></i></div><span>이번 주 6개 완료</span></article>
+            <article class="subject-detail-card science-card"><span class="subject-icon science"><i data-lucide="flask-conical"></i></span><p>SCIENCE</p><h2>과학</h2><strong>50%</strong><div class="mini-track"><i style="width:50%"></i></div><span>이번 주 4개 완료</span></article>
+            <article class="subject-detail-card korean-card"><span class="subject-icon korean"><i data-lucide="book-open-text"></i></span><p>KOREAN</p><h2>국어</h2><strong>50%</strong><div class="mini-track"><i style="width:50%"></i></div><span>이번 주 3개 완료</span></article>
+          </div>
+        </section>
+
+        <section class="view" id="focus-view">
+          <div class="subpage-head">
+            <button class="back-btn" data-back type="button"><i data-lucide="arrow-left"></i></button>
+            <div><p class="eyebrow">FOCUS MODE</p><h1>집중 모드</h1><p>25분 동안 한 가지에만 집중해 보세요.</p></div>
+          </div>
+          <div class="focus-card panel">
+            <span class="focus-label">현재 집중 세션</span>
+            <h2 id="focus-task-name">오늘의 가장 중요한 공부</h2>
+            <div class="timer-ring"><div><strong id="timer-display">25:00</strong><span>FOCUS</span></div></div>
+            <div class="timer-actions">
+              <button class="primary-btn" id="timer-toggle" type="button"><i data-lucide="play"></i><span>시작</span></button>
+              <button class="icon-btn" id="timer-reset" type="button" aria-label="타이머 초기화"><i data-lucide="rotate-ccw"></i></button>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
 
+    <div class="modal" id="task-modal" hidden>
+      <div class="modal-backdrop" data-close></div>
+      <form class="modal-card" id="task-form">
+        <div class="modal-head"><div><p class="eyebrow">NEW TASK</p><h2>할 일 추가</h2></div><button class="icon-btn" type="button" data-close aria-label="닫기"><i data-lucide="x"></i></button></div>
+        <label>할 일<input id="task-title" type="text" placeholder="예: 수학 문제집 20쪽 풀기" required maxlength="60" /></label>
+        <div class="form-row">
+          <label>과목<select id="task-subject"><option>수학</option><option>영어</option><option>과학</option><option>국어</option><option>기타</option></select></label>
+          <label>예상 시간<select id="task-duration"><option>20분</option><option selected>30분</option><option>40분</option><option>1시간</option><option>1시간 30분</option></select></label>
+        </div>
+        <label>마감 시간<input id="task-time" type="time" value="20:00" /></label>
+        <button class="primary-btn full-btn" type="submit">할 일 저장하기</button>
+      </form>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="script.js"></script>
   </body>
 </html>
